@@ -2,8 +2,8 @@
 // Maneja el almacenamiento de mensajes de contacto en Supabase
 
 // Configuración de Supabase
-const SUPABASE_URL = "https://tu-proyecto.supabase.co";
-const SUPABASE_ANON_KEY = "tu-anon-key";
+const SUPABASE_URL = "https://dtnftzagljvgydrcshvf.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_GALU_0RO3fVon_jdVtOriQ_BeDh6u0L";
 
 let supabase = null;
 
