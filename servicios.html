@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DimencioG Estudios - Servicios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Raleway:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #6B4EFF; --secondary: #FF6B9D; --accent: #00D4FF; --dark: #1A1A2E; --light: #F5F5F5; --text: #2D2D44; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text); overflow-x: hidden; }
+        .navbar { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); backdrop-filter: blur(10px); transition: all 0.3s ease; box-shadow: 0 2px 20px rgba(107,78,255,0.1); }
+        .navbar.scrolled { background: linear-gradient(135deg, rgba(107,78,255,0.95) 0%, rgba(255,107,157,0.95) 100%); box-shadow: 0 4px 30px rgba(107,78,255,0.2); padding: 10px 0 !important; }
+        .navbar-brand { font-family: 'Raleway', sans-serif; font-size: 24px; font-weight: 800; color: white !important; text-transform: uppercase; letter-spacing: 2px; }
+        .nav-link { color: white !important; font-weight: 600; margin: 0 10px; transition: all 0.3s ease; position: relative; }
+        .nav-link:after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--accent); transition: width 0.3s ease; }
+        .nav-link:hover:after, .nav-link.active:after { width: 100%; }
+
+        .page-hero { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: white; padding: 100px 0 60px; text-align: center; position: relative; overflow: hidden; }
+        .page-hero::before { content: ''; position: absolute; top: -50%; right: -10%; width: 400px; height: 400px; background: var(--accent); border-radius: 50%; opacity: 0.08; animation: float 6s ease-in-out infinite; }
+        .page-hero h1 { font-family: 'Raleway', sans-serif; font-size: 50px; font-weight: 800; margin-bottom: 15px; animation: slideInDown 0.8s ease; }
+        .page-hero p { font-size: 18px; opacity: 0.9; animation: slideInUp 0.8s ease; }
+
+        .section-title { font-family: 'Raleway', sans-serif; font-size: 45px; font-weight: 800; margin-bottom: 50px; text-align: center; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .services { padding: 80px 0; background: var(--light); }
+        .service-card { background: white; border: none; border-radius: 15px; padding: 30px; height: 100%; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(0,0,0,0.08); text-align: center; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 15px 50px rgba(107,78,255,0.2); }
+        .service-icon { font-size: 50px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px; }
+        .service-card h5 { font-weight: 700; color: var(--primary); margin-bottom: 15px; }
+        .service-card p { color: #666; line-height: 1.6; }
+
+        .pricing { padding: 80px 0; background: white; }
+        .price-card { border-radius: 20px; padding: 40px 30px; text-align: center; transition: all 0.3s ease; height: 100%; }
+        .price-card.basic { background: var(--light); border: 2px solid #e0e0e0; }
+        .price-card.popular { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; transform: scale(1.05); box-shadow: 0 20px 60px rgba(107,78,255,0.3); }
+        .price-card.premium { background: var(--dark); color: white; }
+        .price-card:hover { transform: translateY(-5px) scale(1.02); }
+        .price-card.popular:hover { transform: translateY(-5px) scale(1.07); }
+        .price-badge { display: inline-block; background: var(--accent); color: var(--dark); font-size: 12px; font-weight: 700; padding: 4px 15px; border-radius: 20px; margin-bottom: 15px; text-transform: uppercase; }
+        .price-amount { font-size: 45px; font-weight: 800; font-family: 'Raleway', sans-serif; }
+        .price-period { font-size: 14px; opacity: 0.7; }
+        .price-features { list-style: none; padding: 0; margin: 25px 0; text-align: left; }
+        .price-features li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .price-card.basic .price-features li { border-bottom: 1px solid #e0e0e0; }
+        .price-features li i { margin-right: 10px; color: var(--accent); }
+        .price-card.basic .price-features li i { color: var(--primary); }
+
+        .btn-primary-custom { background: var(--accent); border: none; color: var(--dark); font-weight: 600; padding: 12px 40px; border-radius: 50px; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-primary-custom:hover { background: white; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,212,255,0.3); color: var(--dark); }
+        .btn-outline-custom { border: 2px solid var(--primary); color: var(--primary); background: transparent; font-weight: 600; padding: 12px 40px; border-radius: 50px; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-outline-custom:hover { background: var(--primary); color: white; transform: translateY(-3px); }
+
+        footer { background: var(--dark); color: white; padding: 40px 0 20px; text-align: center; }
+        footer p { margin: 10px 0; opacity: 0.8; }
+        footer a { color: white; text-decoration: none; margin: 0 10px; transition: opacity 0.3s; }
+        footer a:hover { opacity: 0.7; }
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 999; font-size: 20px; }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+
+        @keyframes slideInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(20px); } }
+        .fade-in { animation: slideInUp 0.6s ease; }
+        @media (max-width: 768px) { .page-hero h1 { font-size: 35px; } .section-title { font-size: 32px; } .price-card.popular { transform: scale(1); } }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-palette"></i> DimencioG</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mercancia.html">Mercancía</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item" id="nav-auth-item"></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-hero">
+        <div class="container">
+            <h1><i class="fas fa-magic"></i> Nuestros Servicios</h1>
+            <p>Creamos experiencias visuales únicas adaptadas a tus necesidades</p>
+        </div>
+    </div>
+
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">¿Qué Ofrecemos?</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-pencil-ruler"></i></div>
+                        <h5>Dibujos Personalizados</h5>
+                        <p>Creamos ilustraciones únicas y personalizadas según tus especificaciones. Desde retratos hasta diseños conceptuales.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-film"></i></div>
+                        <h5>Metrajes</h5>
+                        <p>Animaciones fluidas y cautivadoras para tus proyectos. Desde animaciones 2D hasta efectos especiales.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-magic"></i></div>
+                        <h5>Diseño Gráfico</h5>
+                        <p>Diseños gráficos modernos y atractivos para redes sociales, publicidad y branding digital.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-cube"></i></div>
+                        <h5>Animación 3D</h5>
+                        <p>Modelado y animación tridimensional para proyectos publicitarios, videojuegos y producciones audiovisuales.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+                        <h5>Ilustración Digital</h5>
+                        <p>Arte digital de alta calidad para editorial, cómics, portadas de álbumes y proyectos creativos.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-trademark"></i></div>
+                        <h5>Branding Visual</h5>
+                        <p>Identidad de marca coherente y memorable: logotipos, paletas de color, tipografía y guías de estilo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <div class="container">
+            <h2 class="section-title">Planes y Precios</h2>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-4 col-md-12">
+                    <div class="price-card basic">
+                        <h4 style="color: var(--primary); font-weight: 700;">Básico</h4>
+                        <div class="price-amount" style="color: var(--primary);">$80.000</div>
+                        <div class="price-period" style="color: #666;">por proyecto</div>
+                        <ul class="price-features" style="color: var(--text);">
+                            <li><i class="fas fa-check"></i> 1 ilustración digital</li>
+                            <li><i class="fas fa-check"></i> 2 revisiones</li>
+                            <li><i class="fas fa-check"></i> Entrega en 5 días</li>
+                            <li><i class="fas fa-check"></i> Formato JPG/PNG</li>
+                            <li style="opacity:0.4;"><i class="fas fa-times"></i> Uso comercial</li>
+                        </ul>
+                        <a href="contacto.html" class="btn btn-outline-custom w-100">Contratar</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="price-card popular">
+                        <div class="price-badge">Más Popular</div>
+                        <h4 style="font-weight: 700;">Profesional</h4>
+                        <div class="price-amount">$200.000</div>
+                        <div class="price-period">por proyecto</div>
+                        <ul class="price-features">
+                            <li><i class="fas fa-check"></i> 3 ilustraciones o animación corta</li>
+                            <li><i class="fas fa-check"></i> 5 revisiones</li>
+                            <li><i class="fas fa-check"></i> Entrega en 10 días</li>
+                            <li><i class="fas fa-check"></i> Todos los formatos</li>
+                            <li><i class="fas fa-check"></i> Uso comercial incluido</li>
+                        </ul>
+                        <a href="contacto.html" class="btn btn-primary-custom w-100">Contratar</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="price-card premium">
+                        <h4 style="font-weight: 700;">Premium</h4>
+                        <div class="price-amount">Personalizado</div>
+                        <div class="price-period">cotización a medida</div>
+                        <ul class="price-features">
+                            <li><i class="fas fa-check"></i> Proyectos ilimitados</li>
+                            <li><i class="fas fa-check"></i> Revisiones ilimitadas</li>
+                            <li><i class="fas fa-check"></i> Entrega prioritaria</li>
+                            <li><i class="fas fa-check"></i> Todos los formatos</li>
+                            <li><i class="fas fa-check"></i> Gestor dedicado</li>
+                        </ul>
+                        <a href="contacto.html" class="btn btn-primary-custom w-100">Contactar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>© 2024 DimencioG Estudios. Todos los derechos reservados.</strong></p>
+            <p>Creatividad | Innovación | Excelencia</p>
+            <div style="margin-top: 20px;">
+                <a href="#">Política de Privacidad</a> |
+                <a href="#">Términos de Servicio</a> |
+                <a href="contacto.html">Contáctanos</a>
+            </div>
+        </div>
+    </footer>
+    <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 50) { navbar.classList.add('scrolled'); backToTop.classList.add('show'); }
+            else { navbar.classList.remove('scrolled'); backToTop.classList.remove('show'); }
+        });
+        document.getElementById('backToTop').addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        const observer = new IntersectionObserver(function(entries) { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('fade-in'); observer.unobserve(entry.target); } }); }, { threshold: 0.1 });
+        document.querySelectorAll('.service-card, .price-card').forEach(el => observer.observe(el));
+    </script>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-firestore.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script>DG.init(false);</script>
+</body>
+</html>

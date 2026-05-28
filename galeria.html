@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DimencioG Estudios - Galería</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Raleway:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #6B4EFF; --secondary: #FF6B9D; --accent: #00D4FF; --dark: #1A1A2E; --light: #F5F5F5; --text: #2D2D44; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text); overflow-x: hidden; }
+        .navbar { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); backdrop-filter: blur(10px); transition: all 0.3s ease; box-shadow: 0 2px 20px rgba(107,78,255,0.1); }
+        .navbar.scrolled { background: linear-gradient(135deg, rgba(107,78,255,0.95) 0%, rgba(255,107,157,0.95) 100%); box-shadow: 0 4px 30px rgba(107,78,255,0.2); padding: 10px 0 !important; }
+        .navbar-brand { font-family: 'Raleway', sans-serif; font-size: 24px; font-weight: 800; color: white !important; text-transform: uppercase; letter-spacing: 2px; }
+        .nav-link { color: white !important; font-weight: 600; margin: 0 10px; transition: all 0.3s ease; position: relative; }
+        .nav-link:after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--accent); transition: width 0.3s ease; }
+        .nav-link:hover:after, .nav-link.active:after { width: 100%; }
+
+        .page-hero { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: white; padding: 100px 0 60px; text-align: center; position: relative; overflow: hidden; }
+        .page-hero::before { content: ''; position: absolute; top: -50%; right: -10%; width: 400px; height: 400px; background: var(--secondary); border-radius: 50%; opacity: 0.08; animation: float 6s ease-in-out infinite; }
+        .page-hero h1 { font-family: 'Raleway', sans-serif; font-size: 50px; font-weight: 800; margin-bottom: 15px; animation: slideInDown 0.8s ease; position: relative; z-index: 1; }
+        .page-hero p { font-size: 18px; opacity: 0.9; animation: slideInUp 0.8s ease; position: relative; z-index: 1; }
+
+        .section-title { font-family: 'Raleway', sans-serif; font-size: 45px; font-weight: 800; margin-bottom: 50px; text-align: center; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .gallery { padding: 80px 0; background: white; }
+        .filter-btn { background: transparent; border: 2px solid var(--primary); color: var(--primary); font-weight: 600; padding: 8px 25px; border-radius: 30px; margin: 5px; transition: all 0.3s ease; cursor: pointer; }
+        .filter-btn:hover, .filter-btn.active { background: var(--primary); color: white; }
+        .filter-controls { text-align: center; margin-bottom: 40px; }
+
+        .gallery-item {
+            position: relative; overflow: hidden; border-radius: 15px;
+            height: 250px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 600; font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover { transform: scale(1.03); box-shadow: 0 10px 30px rgba(107,78,255,0.3); }
+        .gallery-item .bg { position: absolute; inset: 0; transition: transform 0.4s ease; }
+        .gallery-item:hover .bg { transform: scale(1.08); }
+        .gallery-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(107,78,255,0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transition: all 0.3s ease; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay i { font-size: 40px; margin-bottom: 10px; }
+        .gallery-label { position: relative; z-index: 1; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+
+        .g1 .bg { background: linear-gradient(135deg, #6B4EFF 0%, #00D4FF 100%); }
+        .g2 .bg { background: linear-gradient(135deg, #FF6B9D 0%, #6B4EFF 100%); }
+        .g3 .bg { background: linear-gradient(135deg, #00D4FF 0%, #FF6B9D 100%); }
+        .g4 .bg { background: linear-gradient(135deg, #1A1A2E 0%, #6B4EFF 100%); }
+        .g5 .bg { background: linear-gradient(135deg, #FF6B9D 0%, #1A1A2E 100%); }
+        .g6 .bg { background: linear-gradient(135deg, #6B4EFF 0%, #FF6B9D 100%); }
+
+        footer { background: var(--dark); color: white; padding: 40px 0 20px; text-align: center; }
+        footer p { margin: 10px 0; opacity: 0.8; }
+        footer a { color: white; text-decoration: none; margin: 0 10px; transition: opacity 0.3s; }
+        footer a:hover { opacity: 0.7; }
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 999; font-size: 20px; }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        @keyframes slideInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(20px); } }
+        .fade-in { animation: slideInUp 0.6s ease; }
+        @media (max-width: 768px) { .page-hero h1 { font-size: 35px; } .section-title { font-size: 32px; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-palette"></i> DimencioG</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="galeria.html">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mercancia.html">Mercancía</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item" id="nav-auth-item"></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-hero">
+        <div class="container">
+            <h1><i class="fas fa-images"></i> Galería de Trabajos</h1>
+            <p>Explora nuestra colección de proyectos creativos</p>
+        </div>
+    </div>
+
+    <section class="gallery">
+        <div class="container">
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="2d">2D</button>
+                <button class="filter-btn" data-filter="3d">3D</button>
+                <button class="filter-btn" data-filter="motion">Motion</button>
+                <button class="filter-btn" data-filter="branding">Branding</button>
+            </div>
+            <div class="row g-4" id="gallery-grid">
+                <div class="col-lg-4 col-md-6 gallery-col" data-category="2d">
+                    <div class="gallery-item g1">
+                        <div class="bg"></div>
+                        <span class="gallery-label">Proyectos 2D</span>
+                        <div class="gallery-overlay">
+                            <i class="fas fa-eye"></i>
+                            <span>Ver Proyecto</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 gallery-col" data-category="3d">
+                    <div class="gallery-item g2">
+                        <div class="bg"></div>
+                        <span class="gallery-label">Animaciones 3D</span>
+                        <div class="gallery-overlay">
+                            <i class="fas fa-eye"></i>
+                            <span>Ver Proyecto</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 gallery-col" data-category="motion">
+                    <div class="gallery-item g3">
+                        <div class="bg"></div>
+                        <span class="gallery-label">Motion Graphics</span>
+                        <div class="gallery-overlay">
+                            <i class="fas fa-eye"></i>
+                            <span>Ver Proyecto</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 gallery-col" data-category="2d">
+                    <div class="gallery-item g4">
+                        <div class="bg"></div>
+                        <span class="gallery-label">Diseño de Personajes</span>
+                        <div class="gallery-overlay">
+                            <i class="fas fa-eye"></i>
+                            <span>Ver Proyecto</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 gallery-col" data-category="2d">
+                    <div class="gallery-item g5">
+                        <div class="bg"></div>
+                        <span class="gallery-label">Ilustración Digital</span>
+                        <div class="gallery-overlay">
+                            <i class="fas fa-eye"></i>
+                            <span>Ver Proyecto</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 gallery-col" data-category="branding">
+                    <div class="gallery-item g6">
+                        <div class="bg"></div>
+                        <span class="gallery-label">Branding Visual</span>
+                        <div class="gallery-overlay">
+                            <i class="fas fa-eye"></i>
+                            <span>Ver Proyecto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>© 2024 DimencioG Estudios. Todos los derechos reservados.</strong></p>
+            <p>Creatividad | Innovación | Excelencia</p>
+            <div style="margin-top: 20px;">
+                <a href="#">Política de Privacidad</a> |
+                <a href="#">Términos de Servicio</a> |
+                <a href="contacto.html">Contáctanos</a>
+            </div>
+        </div>
+    </footer>
+    <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 50) { navbar.classList.add('scrolled'); backToTop.classList.add('show'); }
+            else { navbar.classList.remove('scrolled'); backToTop.classList.remove('show'); }
+        });
+        document.getElementById('backToTop').addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.gallery-col').forEach(col => {
+                    if (filter === 'all' || col.dataset.category === filter) {
+                        col.style.display = '';
+                    } else {
+                        col.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-firestore.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script>DG.init(false);</script>
+</body>
+</html>

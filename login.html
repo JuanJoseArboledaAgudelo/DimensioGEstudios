@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DimencioG Estudios - Iniciar Sesión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Raleway:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #6B4EFF; --secondary: #FF6B9D; --accent: #00D4FF; --dark: #1A1A2E; --light: #F5F5F5; --text: #2D2D44; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text); overflow-x: hidden; min-height: 100vh; background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); }
+
+        .navbar { background: rgba(26,26,46,0.8); backdrop-filter: blur(10px); transition: all 0.3s ease; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .navbar.scrolled { background: rgba(26,26,46,0.95); padding: 10px 0 !important; }
+        .navbar-brand { font-family: 'Raleway', sans-serif; font-size: 24px; font-weight: 800; color: white !important; text-transform: uppercase; letter-spacing: 2px; }
+        .nav-link { color: rgba(255,255,255,0.85) !important; font-weight: 600; margin: 0 10px; transition: all 0.3s ease; position: relative; }
+        .nav-link:after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--accent); transition: width 0.3s ease; }
+        .nav-link:hover:after, .nav-link.active:after { width: 100%; }
+        .nav-link:hover { color: white !important; }
+
+        /* BACKGROUND DECORATION */
+        .bg-deco { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .deco-circle { position: absolute; border-radius: 50%; opacity: 0.07; }
+        .deco-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -100px; animation: float 8s ease-in-out infinite; }
+        .deco-2 { width: 400px; height: 400px; background: var(--secondary); bottom: -150px; left: -100px; animation: float 10s ease-in-out infinite reverse; }
+        .deco-3 { width: 200px; height: 200px; background: var(--primary); top: 40%; left: 10%; animation: float 6s ease-in-out infinite; }
+
+        /* MAIN CONTENT */
+        .login-wrapper { position: relative; z-index: 1; min-height: calc(100vh - 76px); display: flex; align-items: center; justify-content: center; padding: 60px 20px; }
+
+        .auth-container { width: 100%; max-width: 480px; }
+        .brand-header { text-align: center; margin-bottom: 40px; animation: slideInDown 0.6s ease; }
+        .brand-icon { font-size: 60px; background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .brand-title { font-family: 'Raleway', sans-serif; font-size: 32px; font-weight: 800; color: white; letter-spacing: 2px; text-transform: uppercase; }
+        .brand-subtitle { color: rgba(255,255,255,0.7); font-size: 14px; }
+
+        /* CARD */
+        .auth-card { background: rgba(255,255,255,0.97); border-radius: 24px; box-shadow: 0 30px 80px rgba(0,0,0,0.4); overflow: hidden; animation: slideInUp 0.7s ease; }
+
+        /* TABS */
+        .auth-tabs { display: flex; background: var(--light); }
+        .auth-tab { flex: 1; padding: 18px; text-align: center; font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.3s ease; color: #999; border: none; background: transparent; }
+        .auth-tab.active { background: white; color: var(--primary); border-bottom: 3px solid var(--primary); }
+        .auth-tab:hover:not(.active) { color: var(--primary); background: rgba(107,78,255,0.05); }
+
+        .auth-body { padding: 40px; }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        /* FORM ELEMENTS */
+        .form-label { font-weight: 600; color: var(--text); margin-bottom: 8px; font-size: 14px; }
+        .form-control { border: 2px solid #e8e8f0; border-radius: 12px; padding: 12px 15px; font-size: 14px; transition: all 0.3s ease; font-family: 'Poppins', sans-serif; background: #fafafa; }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(107,78,255,0.12); background: white; outline: none; }
+        .form-control::placeholder { color: #bbb; }
+
+        .input-icon-wrapper { position: relative; }
+        .input-icon-wrapper .form-control { padding-left: 45px; }
+        .input-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #bbb; font-size: 16px; transition: color 0.3s; }
+        .input-icon-wrapper:focus-within .input-icon { color: var(--primary); }
+
+        .role-selector { display: flex; gap: 12px; margin-bottom: 20px; }
+        .role-btn { flex: 1; padding: 12px 10px; border-radius: 12px; border: 2px solid #e8e8f0; background: #fafafa; cursor: pointer; text-align: center; transition: all 0.3s ease; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; color: #999; }
+        .role-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .role-btn.selected { border-color: var(--primary); background: var(--primary); color: white; }
+        .role-btn i { display: block; font-size: 22px; margin-bottom: 6px; }
+
+        .btn-auth { width: 100%; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border: none; color: white; font-weight: 700; padding: 14px; border-radius: 12px; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; font-family: 'Poppins', sans-serif; font-size: 15px; cursor: pointer; }
+        .btn-auth:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(107,78,255,0.4); opacity: 0.95; }
+
+        .divider { display: flex; align-items: center; gap: 15px; margin: 20px 0; color: #ccc; font-size: 13px; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #e8e8f0; }
+
+        .social-login { display: flex; gap: 12px; }
+        .social-btn { flex: 1; padding: 11px; border-radius: 12px; border: 2px solid #e8e8f0; background: white; cursor: pointer; text-align: center; transition: all 0.3s ease; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; color: var(--text); }
+        .social-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .social-btn i { margin-right: 6px; }
+        .google-btn:hover { border-color: #EA4335; color: #EA4335; }
+        .fb-btn:hover { border-color: #1877F2; color: #1877F2; }
+
+        .forgot-link { color: var(--primary); font-size: 13px; text-decoration: none; font-weight: 600; }
+        .forgot-link:hover { color: var(--secondary); }
+
+        .remember-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .form-check-input:checked { background-color: var(--primary); border-color: var(--primary); }
+
+        .alert-msg { border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 600; margin-bottom: 15px; display: none; }
+        .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        footer { background: rgba(0,0,0,0.3); color: white; padding: 25px 0 15px; text-align: center; position: relative; z-index: 1; }
+        footer p { margin: 8px 0; opacity: 0.7; font-size: 13px; }
+        footer a { color: rgba(255,255,255,0.8); text-decoration: none; margin: 0 10px; }
+        footer a:hover { color: white; }
+
+        @keyframes slideInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(25px); } }
+        @media (max-width: 576px) { .auth-body { padding: 25px; } .brand-title { font-size: 24px; } .role-selector { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <!-- Background decoration -->
+    <div class="bg-deco">
+        <div class="deco-circle deco-1"></div>
+        <div class="deco-circle deco-2"></div>
+        <div class="deco-circle deco-3"></div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-palette"></i> DimencioG</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mercancia.html">Mercancía</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item" id="nav-auth-item"></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="login-wrapper">
+        <div class="auth-container">
+            <!-- Brand Header -->
+            <div class="brand-header">
+                <div class="brand-icon"><i class="fas fa-palette"></i></div>
+                <div class="brand-title">DimencioG</div>
+                <div class="brand-subtitle">Estudios de Arte & Animación</div>
+            </div>
+
+            <!-- Auth Card -->
+            <div class="auth-card">
+                <!-- Tabs -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchTab('login')">
+                        <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                    </button>
+                    <button class="auth-tab" onclick="switchTab('register')">
+                        <i class="fas fa-user-plus me-2"></i>Registrarse
+                    </button>
+                </div>
+
+                <div class="auth-body">
+                    <!-- Alert messages -->
+                    <div class="alert-msg alert-success" id="alertSuccess"></div>
+                    <div class="alert-msg alert-error" id="alertError"></div>
+
+                    <!-- LOGIN PANEL -->
+                    <div class="tab-panel active" id="panel-login">
+                        <p style="color: #888; font-size: 14px; margin-bottom: 25px;">¡Bienvenido de vuelta! Ingresa a tu cuenta para continuar.</p>
+
+                        <!-- Role selector -->
+                        <label class="form-label">Tipo de Usuario</label>
+                        <div class="role-selector" id="login-roles">
+                            <div class="role-btn selected" data-role="cliente" onclick="selectRole(this, 'login')">
+                                <i class="fas fa-user"></i>Cliente
+                            </div>
+                            <div class="role-btn" data-role="administrador" onclick="selectRole(this, 'login')">
+                                <i class="fas fa-shield-alt"></i>Administrador
+                            </div>
+                        </div>
+                        <input type="hidden" id="loginRole" value="cliente">
+
+                        <div class="mb-3">
+                            <label class="form-label">Correo Electrónico</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" class="form-control" id="loginEmail" placeholder="tu@email.com">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" class="form-control" id="loginPassword" placeholder="Tu contraseña">
+                                <i class="fas fa-eye" id="togglePass" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:#bbb;" onclick="togglePassword('loginPassword','togglePass')"></i>
+                            </div>
+                        </div>
+                        <div class="remember-row">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="recordar">
+                                <label class="form-check-label" style="font-size:13px;" for="recordar">Recuérdame</label>
+                            </div>
+                            <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                        </div>
+                        <button class="btn-auth" onclick="handleLogin()">
+                            <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                        </button>
+
+                        <div class="divider">o continúa con</div>
+                        <div class="social-login">
+                            <button class="social-btn google-btn"><i class="fab fa-google"></i>Google</button>
+                            <button class="social-btn fb-btn"><i class="fab fa-facebook-f"></i>Facebook</button>
+                        </div>
+                    </div>
+
+                    <!-- REGISTER PANEL -->
+                    <div class="tab-panel" id="panel-register">
+                        <p style="color: #888; font-size: 14px; margin-bottom: 25px;">Crea tu cuenta y comienza a dar vida a tus proyectos.</p>
+
+                        <!-- Role selector -->
+                        <label class="form-label">Tipo de Cuenta</label>
+                        <div class="role-selector" id="reg-roles">
+                            <div class="role-btn selected" data-role="cliente" onclick="selectRole(this, 'register')">
+                                <i class="fas fa-user"></i>Cliente
+                            </div>
+                            <div class="role-btn" data-role="administrador" onclick="selectRole(this, 'register')">
+                                <i class="fas fa-shield-alt"></i>Administrador
+                            </div>
+                        </div>
+                        <input type="hidden" id="registerRole" value="cliente">
+
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <label class="form-label">Nombre</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" class="form-control" id="regNombre" placeholder="Tu nombre">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Apellido</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" class="form-control" id="regApellido" placeholder="Tu apellido">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Correo Electrónico</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-envelope input-icon"></i>
+                                    <input type="email" class="form-control" id="regEmail" placeholder="tu@email.com">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Contraseña</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    <input type="password" class="form-control" id="regPassword" placeholder="Mínimo 6 caracteres">
+                                    <i class="fas fa-eye" id="toggleRegPass" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:#bbb;" onclick="togglePassword('regPassword','toggleRegPass')"></i>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Confirmar Contraseña</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    <input type="password" class="form-control" id="regConfirm" placeholder="Repite tu contraseña">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="terminos">
+                                    <label class="form-check-label" style="font-size:13px;" for="terminos">
+                                        Acepto los <a href="#" style="color:var(--primary);font-weight:600;">Términos y Condiciones</a> y la <a href="#" style="color:var(--primary);font-weight:600;">Política de Privacidad</a>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button class="btn-auth" onclick="handleRegister()">
+                                    <i class="fas fa-user-plus me-2"></i>Crear Cuenta
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="divider">o regístrate con</div>
+                        <div class="social-login">
+                            <button class="social-btn google-btn"><i class="fab fa-google"></i>Google</button>
+                            <button class="social-btn fb-btn"><i class="fab fa-facebook-f"></i>Facebook</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align:center; color:rgba(255,255,255,0.6); font-size:13px; margin-top:25px;">
+                <a href="index.html" style="color:rgba(255,255,255,0.8); text-decoration:none; font-weight:600;">
+                    <i class="fas fa-arrow-left me-1"></i>Volver al inicio
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 DimencioG Estudios. Todos los derechos reservados.</p>
+            <div>
+                <a href="#">Política de Privacidad</a> |
+                <a href="#">Términos de Servicio</a> |
+                <a href="contacto.html">Contáctanos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-firestore.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach((t, i) => {
+                t.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'register'));
+            });
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('panel-' + tab).classList.add('active');
+            hideAlerts();
+        }
+
+        function selectRole(el, context) {
+            const container = el.closest('.role-selector');
+            container.querySelectorAll('.role-btn').forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+            const field = context === 'login' ? 'loginRole' : 'registerRole';
+            document.getElementById(field).value = el.dataset.role;
+        }
+
+        function togglePassword(fieldId, iconId) {
+            const field = document.getElementById(fieldId);
+            const icon = document.getElementById(iconId);
+            if (field.type === 'password') { field.type = 'text'; icon.classList.replace('fa-eye', 'fa-eye-slash'); }
+            else { field.type = 'password'; icon.classList.replace('fa-eye-slash', 'fa-eye'); }
+        }
+
+        function validarEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+
+        function showAlert(type, msg) {
+            hideAlerts();
+            const el = document.getElementById('alert' + (type === 'success' ? 'Success' : 'Error'));
+            el.textContent = msg;
+            el.style.display = 'block';
+            setTimeout(() => el.style.display = 'none', 5000);
+        }
+
+        function hideAlerts() {
+            document.getElementById('alertSuccess').style.display = 'none';
+            document.getElementById('alertError').style.display = 'none';
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const role = document.getElementById('loginRole').value;
+            
+            if (!email || !password) { 
+                showAlert('error', '⚠️ Por favor, completa todos los campos.'); 
+                return; 
+            }
+            if (!validarEmail(email)) { 
+                showAlert('error', '⚠️ Ingresa un correo electrónico válido.'); 
+                return; 
+            }
+            if (password.length < 6) { 
+                showAlert('error', '⚠️ La contraseña debe tener al menos 6 caracteres.'); 
+                return; 
+            }
+
+            // Mostrar cargando
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Iniciando sesión...';
+
+            // Autenticar con Firebase
+            firebase.auth().signInWithEmailAndPassword(email, password)
+                .then(async (userCredential) => {
+                    const user = userCredential.user;
+                    
+                    // Buscar datos del usuario en Firestore
+                    const usuariosRef = firebase.firestore().collection('usuarios');
+                    const q = usuariosRef.where('email', '==', email);
+                    const querySnapshot = await q.get();
+                    
+                    if (!querySnapshot.empty) {
+                        const userDoc = querySnapshot.docs[0];
+                        const userData = userDoc.data();
+                        
+                        // Guardar sesión local
+                        setSession({
+                            id: user.uid,
+                            name: userData.nombre + ' ' + userData.apellido,
+                            email: userData.email,
+                            role: userData.role
+                        });
+                        
+                        showAlert('success', `✅ ¡Bienvenido, ${userData.nombre}!`);
+                        setTimeout(() => { 
+                            window.location.href = 'index.html'; 
+                        }, 1200);
+                    } else {
+                        showAlert('error', '⚠️ Los datos del usuario no se encontraron.');
+                    }
+                })
+                .catch((error) => {
+                    let mensajeError = '⚠️ Error al iniciar sesión';
+                    if (error.code === 'auth/user-not-found') {
+                        mensajeError = '⚠️ El usuario no está registrado. Por favor, regístrate primero.';
+                    } else if (error.code === 'auth/wrong-password') {
+                        mensajeError = '⚠️ Contraseña incorrecta.';
+                    } else if (error.code === 'auth/invalid-email') {
+                        mensajeError = '⚠️ Correo electrónico inválido.';
+                    } else if (error.code === 'auth/user-disabled') {
+                        mensajeError = '⚠️ La cuenta ha sido desactivada.';
+                    }
+                    showAlert('error', mensajeError);
+                    console.error('Error de login:', error);
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión';
+                });
+        }
+
+        function handleRegister() {
+            const nombre = document.getElementById('regNombre').value.trim();
+            const apellido = document.getElementById('regApellido').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+            const confirm = document.getElementById('regConfirm').value.trim();
+            const terminos = document.getElementById('terminos').checked;
+            const role = document.getElementById('registerRole').value;
+            
+            if (!nombre || !apellido || !email || !password || !confirm) { 
+                showAlert('error', '⚠️ Por favor, completa todos los campos.'); 
+                return; 
+            }
+            if (!validarEmail(email)) { 
+                showAlert('error', '⚠️ Ingresa un correo electrónico válido.'); 
+                return; 
+            }
+            if (password.length < 6) { 
+                showAlert('error', '⚠️ La contraseña debe tener al menos 6 caracteres.'); 
+                return; 
+            }
+            if (password !== confirm) { 
+                showAlert('error', '⚠️ Las contraseñas no coinciden.'); 
+                return; 
+            }
+            if (!terminos) { 
+                showAlert('error', '⚠️ Debes aceptar los Términos y Condiciones.'); 
+                return; 
+            }
+
+            // Mostrar cargando
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creando cuenta...';
+
+            // Crear usuario en Firebase Authentication
+            firebase.auth().createUserWithEmailAndPassword(email, password)
+                .then(async (userCredential) => {
+                    const user = userCredential.user;
+                    
+                    try {
+                        // Guardar datos adicionales en Firestore
+                        await firebase.firestore().collection('usuarios').add({
+                            uid: user.uid,
+                            nombre: nombre,
+                            apellido: apellido,
+                            email: email,
+                            role: role,
+                            fechaRegistro: firebase.firestore.Timestamp.now(),
+                            estado: 'activo'
+                        });
+
+                        // Guardar sesión local
+                        setSession({
+                            id: user.uid,
+                            name: `${nombre} ${apellido}`,
+                            email: email,
+                            role: role
+                        });
+
+                        showAlert('success', `✅ ¡Cuenta creada! Bienvenido, ${nombre}.`);
+                        setTimeout(() => { 
+                            window.location.href = 'index.html'; 
+                        }, 1400);
+                    } catch (error) {
+                        showAlert('error', '⚠️ Error al guardar los datos del usuario.');
+                        console.error('Error al guardar en Firestore:', error);
+                    }
+                })
+                .catch((error) => {
+                    let mensajeError = '⚠️ Error al crear la cuenta';
+                    if (error.code === 'auth/email-already-in-use') {
+                        mensajeError = '⚠️ Este correo electrónico ya está registrado.';
+                    } else if (error.code === 'auth/weak-password') {
+                        mensajeError = '⚠️ La contraseña es muy débil.';
+                    } else if (error.code === 'auth/invalid-email') {
+                        mensajeError = '⚠️ Correo electrónico inválido.';
+                    } else if (error.code === 'auth/operation-not-allowed') {
+                        mensajeError = '⚠️ El registro de usuarios no está habilitado.';
+                    }
+                    showAlert('error', mensajeError);
+                    console.error('Error de registro:', error);
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-user-plus me-2"></i>Crear Cuenta';
+                });
+        }
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // Si ya está logueado, ir a inicio
+        if (typeof getSession !== "undefined" && getSession()) { 
+            window.location.href = "index.html"; 
+        }
+        
+        // Inicializar auth UI
+        if (typeof DG !== "undefined") {
+            DG.init(false);
+        }
+    </script>
+</body>
+</html>
+

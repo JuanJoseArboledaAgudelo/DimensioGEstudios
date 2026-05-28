@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DimencioG Estudios - Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Raleway:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #6B4EFF;
+            --secondary: #FF6B9D;
+            --accent: #00D4FF;
+            --dark: #1A1A2E;
+            --light: #F5F5F5;
+            --text: #2D2D44;
+        }
+        body { font-family: 'Poppins', sans-serif; color: var(--text); overflow-x: hidden; }
+
+        /* NAVBAR */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(107, 78, 255, 0.1);
+        }
+        .navbar.scrolled {
+            background: linear-gradient(135deg, rgba(107,78,255,0.95) 0%, rgba(255,107,157,0.95) 100%);
+            box-shadow: 0 4px 30px rgba(107,78,255,0.2);
+            padding: 10px 0 !important;
+        }
+        .navbar-brand {
+            font-family: 'Raleway', sans-serif;
+            font-size: 24px; font-weight: 800;
+            color: white !important;
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+        .nav-link { color: white !important; font-weight: 600; margin: 0 10px; transition: all 0.3s ease; position: relative; }
+        .nav-link:after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--accent); transition: width 0.3s ease; }
+        .nav-link:hover:after { width: 100%; }
+        .nav-link.active:after { width: 100%; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white; min-height: 100vh;
+            position: relative; overflow: hidden;
+            display: flex; align-items: center;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; right: -10%;
+            width: 500px; height: 500px; background: var(--accent);
+            border-radius: 50%; opacity: 0.1; animation: float 6s ease-in-out infinite;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: -30%; left: -5%;
+            width: 400px; height: 400px; background: var(--secondary);
+            border-radius: 50%; opacity: 0.1; animation: float 8s ease-in-out infinite;
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero h1 { font-family: 'Raleway', sans-serif; font-size: 60px; font-weight: 800; margin-bottom: 20px; animation: slideInDown 0.8s ease; }
+        .hero p { font-size: 20px; margin-bottom: 30px; opacity: 0.9; animation: slideInUp 0.8s ease; }
+        .hero-icon { font-size: 120px; background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: slideInUp 1s ease; }
+
+        /* BUTTONS */
+        .btn-primary-custom { background: var(--accent); border: none; color: var(--dark); font-weight: 600; padding: 12px 40px; border-radius: 50px; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-primary-custom:hover { background: white; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,212,255,0.3); color: var(--dark); }
+        .btn-outline-custom { border: 2px solid white; color: white; background: transparent; font-weight: 600; padding: 12px 40px; border-radius: 50px; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-outline-custom:hover { background: white; color: var(--primary); transform: translateY(-3px); }
+
+        /* FEATURES */
+        .features { padding: 80px 0; background: var(--light); }
+        .section-title { font-family: 'Raleway', sans-serif; font-size: 45px; font-weight: 800; margin-bottom: 50px; text-align: center; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .feature-card { background: white; border-radius: 15px; padding: 30px; text-align: center; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(0,0,0,0.08); height: 100%; }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: 0 15px 50px rgba(107,78,255,0.2); }
+        .feature-icon { font-size: 50px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px; }
+        .feature-card h5 { font-weight: 700; color: var(--primary); margin-bottom: 15px; }
+        .feature-card p { color: #666; line-height: 1.6; }
+        .feature-link { display: inline-block; margin-top: 15px; color: var(--primary); font-weight: 600; text-decoration: none; transition: all 0.3s ease; }
+        .feature-link:hover { color: var(--secondary); transform: translateX(5px); }
+
+        /* CTA */
+        .cta { padding: 80px 0; background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: white; text-align: center; }
+        .cta h2 { font-family: 'Raleway', sans-serif; font-size: 40px; font-weight: 800; margin-bottom: 20px; }
+        .cta p { font-size: 18px; opacity: 0.9; margin-bottom: 40px; }
+
+        /* FOOTER */
+        footer { background: var(--dark); color: white; padding: 40px 0 20px; text-align: center; }
+        footer p { margin: 10px 0; opacity: 0.8; }
+        footer a { color: white; text-decoration: none; margin: 0 10px; transition: opacity 0.3s; }
+        footer a:hover { opacity: 0.7; }
+
+        /* BACK TO TOP */
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 999; font-size: 20px; }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(107,78,255,0.3); }
+
+        @keyframes slideInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(20px); } }
+        .fade-in { animation: slideInUp 0.6s ease; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 40px; }
+            .hero p { font-size: 16px; }
+            .section-title { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-palette"></i> DimencioG</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mercancia.html">Mercancía</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item" id="nav-auth-item"></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1>DimencioG Estudios</h1>
+                    <p>Transformamos tus ideas en metrajes extraordinarios.</p>
+                    <div class="gap-3 d-flex flex-wrap">
+                        <a href="servicios.html" class="btn btn-primary-custom">Descubre Nuestros Servicios</a>
+                        <a href="contacto.html" class="btn btn-outline-custom">Contáctanos</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                    <div class="hero-icon"><i class="fas fa-draw-polygon"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">¿Qué Hacemos?</h2>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-pencil-ruler"></i></div>
+                        <h5>Dibujos Personalizados</h5>
+                        <p>Ilustraciones únicas según tus especificaciones, desde retratos hasta diseños conceptuales.</p>
+                        <a href="servicios.html" class="feature-link">Ver más <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-film"></i></div>
+                        <h5>Animaciones</h5>
+                        <p>Animaciones fluidas y cautivadoras para tus proyectos, 2D y efectos especiales.</p>
+                        <a href="servicios.html" class="feature-link">Ver más <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-images"></i></div>
+                        <h5>Galería</h5>
+                        <p>Conoce nuestros mejores trabajos: 2D, 3D, motion graphics y diseño de personajes.</p>
+                        <a href="galeria.html" class="feature-link">Ver galería <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-store"></i></div>
+                        <h5>Mercancía</h5>
+                        <p>Libros, pósters, paquetes digitales y camisetas con nuestros diseños exclusivos.</p>
+                        <a href="mercancia.html" class="feature-link">Ver tienda <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>¿Listo para crear algo increíble?</h2>
+            <p>Únete a nuestra comunidad de clientes y da vida a tus proyectos con DimencioG Estudios.</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="contacto.html" class="btn btn-primary-custom">Empezar Proyecto</a>
+                <a href="login.html" class="btn btn-outline-custom">Iniciar Sesión</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>© 2024 DimencioG Estudios. Todos los derechos reservados.</strong></p>
+            <p>Creatividad | Innovación | Excelencia</p>
+            <div style="margin-top: 20px;">
+                <a href="#">Política de Privacidad</a> |
+                <a href="#">Términos de Servicio</a> |
+                <a href="contacto.html">Contáctanos</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 50) { navbar.classList.add('scrolled'); backToTop.classList.add('show'); }
+            else { navbar.classList.remove('scrolled'); backToTop.classList.remove('show'); }
+        });
+        document.getElementById('backToTop').addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        const observer = new IntersectionObserver(function(entries) { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('fade-in'); observer.unobserve(entry.target); } }); }, { threshold: 0.1 });
+        document.querySelectorAll('.feature-card').forEach(el => observer.observe(el));
+    </script>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-firestore.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script>DG.init(true);</script>
+</body>
+</html>

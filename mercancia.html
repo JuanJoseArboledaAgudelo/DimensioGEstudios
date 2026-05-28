@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DimencioG Estudios - Mercancía</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Raleway:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #6B4EFF; --secondary: #FF6B9D; --accent: #00D4FF; --dark: #1A1A2E; --light: #F5F5F5; --text: #2D2D44; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text); overflow-x: hidden; }
+        .navbar { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); backdrop-filter: blur(10px); transition: all 0.3s ease; box-shadow: 0 2px 20px rgba(107,78,255,0.1); }
+        .navbar.scrolled { background: linear-gradient(135deg, rgba(107,78,255,0.95) 0%, rgba(255,107,157,0.95) 100%); padding: 10px 0 !important; }
+        .navbar-brand { font-family: 'Raleway', sans-serif; font-size: 24px; font-weight: 800; color: white !important; text-transform: uppercase; letter-spacing: 2px; }
+        .nav-link { color: white !important; font-weight: 600; margin: 0 10px; transition: all 0.3s ease; position: relative; }
+        .nav-link:after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--accent); transition: width 0.3s ease; }
+        .nav-link:hover:after, .nav-link.active:after { width: 100%; }
+
+        .page-hero { background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%); color: white; padding: 100px 0 60px; text-align: center; position: relative; overflow: hidden; }
+        .page-hero::before { content: ''; position: absolute; top: -40%; left: -10%; width: 400px; height: 400px; background: var(--accent); border-radius: 50%; opacity: 0.08; animation: float 7s ease-in-out infinite; }
+        .page-hero h1 { font-family: 'Raleway', sans-serif; font-size: 50px; font-weight: 800; margin-bottom: 15px; animation: slideInDown 0.8s ease; position: relative; z-index: 1; }
+        .page-hero p { font-size: 18px; opacity: 0.9; animation: slideInUp 0.8s ease; position: relative; z-index: 1; }
+
+        .section-title { font-family: 'Raleway', sans-serif; font-size: 45px; font-weight: 800; margin-bottom: 15px; text-align: center; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .section-subtitle { text-align: center; color: #666; margin-bottom: 50px; font-size: 16px; }
+
+        .merchandise { padding: 80px 0; background: var(--light); }
+        .product-card { background: white; border-radius: 15px; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(0,0,0,0.08); height: 100%; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 50px rgba(255,107,157,0.2); }
+        .product-image { height: 250px; display: flex; align-items: center; justify-content: center; font-size: 70px; color: white; position: relative; }
+        .product-image::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.1); }
+        .p1 { background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%); }
+        .p2 { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); }
+        .p3 { background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%); }
+        .p4 { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); }
+        .product-info { padding: 20px; text-align: center; }
+        .product-info h6 { font-weight: 700; color: var(--primary); margin-bottom: 10px; font-size: 16px; }
+        .product-info p { color: #666; font-size: 14px; margin-bottom: 10px; }
+        .product-price { color: var(--secondary); font-weight: 700; font-size: 22px; margin: 10px 0; }
+        .btn-primary-custom { background: var(--accent); border: none; color: var(--dark); font-weight: 600; padding: 10px 30px; border-radius: 50px; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; }
+        .btn-primary-custom:hover { background: var(--primary); color: white; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(107,78,255,0.3); }
+
+        /* Cart */
+        .cart-badge { position: fixed; top: 80px; right: 20px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; border-radius: 15px; padding: 15px 20px; z-index: 100; box-shadow: 0 5px 20px rgba(107,78,255,0.3); min-width: 180px; }
+        .cart-badge h6 { font-weight: 700; margin-bottom: 5px; font-size: 14px; }
+        .cart-count { font-size: 28px; font-weight: 800; font-family: 'Raleway', sans-serif; }
+
+        /* Support */
+        .support { padding: 80px 0; background: white; }
+        .support-item { background: var(--light); border-radius: 15px; padding: 30px; text-align: center; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(0,0,0,0.08); height: 100%; }
+        .support-item:hover { transform: translateY(-10px); box-shadow: 0 15px 50px rgba(107,78,255,0.2); }
+        .support-icon { font-size: 50px; color: var(--secondary); margin-bottom: 15px; }
+
+        footer { background: var(--dark); color: white; padding: 40px 0 20px; text-align: center; }
+        footer p { margin: 10px 0; opacity: 0.8; }
+        footer a { color: white; text-decoration: none; margin: 0 10px; }
+        footer a:hover { opacity: 0.7; }
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 999; font-size: 20px; }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        @keyframes slideInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(20px); } }
+        .fade-in { animation: slideInUp 0.6s ease; }
+        @media (max-width: 768px) { .page-hero h1 { font-size: 35px; } .cart-badge { position: static; margin: 20px; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-palette"></i> DimencioG</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="mercancia.html">Mercancía</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item" id="nav-auth-item"></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart widget -->
+    <div class="cart-badge" id="cartWidget">
+        <h6><i class="fas fa-shopping-cart"></i> Mi Carrito</h6>
+        <div class="cart-count" id="cartCount">0</div>
+        <small>productos</small>
+    </div>
+
+    <div class="page-hero">
+        <div class="container">
+            <h1><i class="fas fa-store"></i> Nuestra Mercancía</h1>
+            <p>Lleva un pedazo de DimencioG Estudios contigo</p>
+        </div>
+    </div>
+
+    <section class="merchandise">
+        <div class="container">
+            <h2 class="section-title">Productos Disponibles</h2>
+            <p class="section-subtitle">Artículos exclusivos con nuestros diseños originales</p>
+            <div class="row g-4" id="products-grid">
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image p1"><i class="fas fa-book"></i></div>
+                        <div class="product-info">
+                            <h6>Libro de Ilustraciones</h6>
+                            <p>Colección exclusiva de nuestros mejores trabajos</p>
+                            <div class="product-price">$45.000</div>
+                            <button class="btn btn-primary-custom" onclick="addToCart('Libro de Ilustraciones')">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image p2"><i class="fas fa-print"></i></div>
+                        <div class="product-info">
+                            <h6>Pósters Impresos</h6>
+                            <p>Pósters de alta calidad listos para decorar</p>
+                            <div class="product-price">$25.000</div>
+                            <button class="btn btn-primary-custom" onclick="addToCart('Póster Impreso')">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image p3"><i class="fas fa-compact-disc"></i></div>
+                        <div class="product-info">
+                            <h6>Paquete Digital</h6>
+                            <p>Archivos digitales en alta resolución</p>
+                            <div class="product-price">$15.000</div>
+                            <button class="btn btn-primary-custom" onclick="addToCart('Paquete Digital')">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image p4"><i class="fas fa-shirt"></i></div>
+                        <div class="product-info">
+                            <h6>Camisetas Edición</h6>
+                            <p>Camisetas con diseños exclusivos</p>
+                            <div class="product-price">$35.000</div>
+                            <button class="btn btn-primary-custom" onclick="addToCart('Camiseta Edición')">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apoyo Económico -->
+    <section class="support">
+        <div class="container">
+            <h2 class="section-title">Apoyo Económico</h2>
+            <p class="section-subtitle">Creemos que el arte debe ser accesible para todos. Conoce nuestras opciones de apoyo.</p>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="support-item">
+                        <div class="support-icon"><i class="fas fa-handshake"></i></div>
+                        <h5 style="color: var(--primary); font-weight: 700;">Patrocinio</h5>
+                        <p>Apoya nuestro trabajo y recibe beneficios exclusivos. Acceso anticipado a nuevos proyectos y descuentos.</p>
+                        <button class="btn btn-primary-custom mt-3">Conocer Más</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="support-item">
+                        <div class="support-icon"><i class="fas fa-heart"></i></div>
+                        <h5 style="color: var(--primary); font-weight: 700;">Donaciones</h5>
+                        <p>Cualquier contribución nos ayuda a crear mejores contenidos. Financia nuevas herramientas y capacitación.</p>
+                        <button class="btn btn-primary-custom mt-3">Donar</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="support-item">
+                        <div class="support-icon"><i class="fas fa-star"></i></div>
+                        <h5 style="color: var(--primary); font-weight: 700;">Membresía Premium</h5>
+                        <p>Suscríbete por solo $5.000/mes y accede a contenido exclusivo, tutoriales y descuentos en servicios.</p>
+                        <button class="btn btn-primary-custom mt-3">Suscribirse</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>© 2024 DimencioG Estudios. Todos los derechos reservados.</strong></p>
+            <p>Creatividad | Innovación | Excelencia</p>
+            <div style="margin-top: 20px;">
+                <a href="#">Política de Privacidad</a> |
+                <a href="#">Términos de Servicio</a> |
+                <a href="contacto.html">Contáctanos</a>
+            </div>
+        </div>
+    </footer>
+    <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let cartCount = 0;
+        function addToCart(producto) {
+            cartCount++;
+            document.getElementById('cartCount').textContent = cartCount;
+            const badge = document.getElementById('cartWidget');
+            badge.style.transform = 'scale(1.1)';
+            setTimeout(() => badge.style.transform = 'scale(1)', 200);
+            const btn = event.target;
+            btn.textContent = '✅ Agregado';
+            btn.style.background = '#00C851';
+            setTimeout(() => { btn.textContent = 'Agregar al Carrito'; btn.style.background = ''; }, 1500);
+        }
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 50) { navbar.classList.add('scrolled'); backToTop.classList.add('show'); }
+            else { navbar.classList.remove('scrolled'); backToTop.classList.remove('show'); }
+        });
+        document.getElementById('backToTop').addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        const observer = new IntersectionObserver(function(entries) { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('fade-in'); observer.unobserve(entry.target); } }); }, { threshold: 0.1 });
+        document.querySelectorAll('.product-card, .support-item').forEach(el => observer.observe(el));
+    </script>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.2/firebase-firestore.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script>DG.init(false);</script>
+</body>
+</html>
